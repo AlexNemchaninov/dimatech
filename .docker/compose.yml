@@ -1,0 +1,39 @@
+services:
+  back:
+    container_name: dimatech_back
+    command: "run"
+    build:
+      context: ..
+      dockerfile: ./.docker/back/Dockerfile
+    restart: unless-stopped
+    networks: [ "dimatech" ]
+    hostname: back
+    ports: [ "127.0.0.1:8000:8000" ]
+    env_file: ./back/.env
+    volumes:
+      - ..:/application/src/
+
+  pg:
+    image: postgres:16
+    container_name: dimatech_pg
+    networks: [ "dimatech" ]
+    hostname: pg
+    ports: [ "127.0.0.1:5333:5432" ]
+    environment:
+      - POSTGRES_DB=main
+      - POSTGRES_USER=user
+      - POSTGRES_PASSWORD=pass
+    volumes: [ "dimatech_pg:/var/lib/postgresql/data" ]
+    healthcheck:
+      test: [ "CMD-SHELL", "pg_isready -U main" ]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  dimatech_pg:
+    name: dimatech_pg
+
+networks:
+  dimatech:
+    name: dimatech

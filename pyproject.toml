@@ -1,0 +1,58 @@
+[tool.poetry]
+name = "payment-api"
+package-mode = false
+version = "1.0.0"
+description = "Асинхронное REST API приложение на FastAPI для обработки платежей"
+license = "MIT"
+authors = []
+
+[tool.poetry.dependencies]
+python = "^3.11"
+fastapi = "0.104.1"
+uvicorn = {extras = ["standard"], version = "0.24.0"}
+sqlalchemy = {extras = ["asyncio"], version = "2.0.23"}
+asyncpg = "0.29.0"
+alembic = "1.12.1"
+python-jose = {extras = ["cryptography"], version = "3.3.0"}
+bcrypt = "4.0.1"
+python-multipart = "0.0.6"
+pydantic = {extras = ["email"], version = "2.4.2"}
+pydantic-settings = "2.0.3"
+email-validator = "^2.0.0"
+python-dotenv = "1.0.0"
+
+[tool.poetry.group.dev.dependencies]
+pre-commit = "^3.6.0"
+isort = "^5.13.2"
+seed-isort-config = "^2.2.0"
+black = "^23.12.1"
+flake8 = "^7.0.0"
+autoflake = "^2.2.1"
+bandit = "^1.7.6"
+parameterized = "^0.9.0"
+mock = "^5.1.0"
+pytest = "^7.4.0"
+pytest-asyncio = "^0.21.0"
+httpx = "^0.25.0"
+
+[build-system]
+requires = ["poetry-core"]
+build-backend = "poetry.core.masonry.api"
+
+[tool.isort]
+line_length = 120
+multi_line_output = 3
+include_trailing_comma = true
+sections = ["FUTURE", "STDLIB", "THIRDPARTY", "FIRSTPARTY", "LOCALFOLDER"]
+known_first_party = ["application"]
+known_third_party = ["alembic", "fastapi", "jose", "passlib", "pydantic", "pydantic_settings", "sqlalchemy"]
+
+[tool.black]
+line-length = 120
+exclude = '''
+/(
+  \.git
+  | tmp/
+  | data/
+)/
+'''
